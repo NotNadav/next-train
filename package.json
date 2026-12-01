@@ -1,0 +1,10 @@
+{
+  "name": "next-train",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/ && python -m unittest discover -s tests",
+    "build:data": "python scripts/build_schedule.py",
+    "preview": "python scripts/build_schedule.py --out site/schedule.json && python -m http.server 8080 -d site"
+  }
+}

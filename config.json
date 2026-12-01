@@ -1,0 +1,34 @@
+{
+  "lightRail": {
+    "stations": {
+      "arlozorov": {
+        "name": "ארלוזורוב",
+        "stopIds": [
+          "46681",
+          "46932"
+        ]
+      },
+      "benGurion": {
+        "name": "בן גוריון",
+        "stopIds": [
+          "46684",
+          "46935"
+        ]
+      }
+    },
+    "directions": {
+      "toPetahTikva": {
+        "label": "לכיוון פתח תקווה",
+        "from": "arlozorov",
+        "to": "benGurion",
+        "defaultBoard": "arlozorov"
+      },
+      "toBatYam": {
+        "label": "לכיוון בת ים",
+        "from": "benGurion",
+        "to": "arlozorov",
+        "defaultBoard": "benGurion"
+      }
+    }
+  }
+}

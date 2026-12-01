@@ -1,0 +1,45 @@
+name: Update schedule
+
+on:
+  schedule:
+    # Israel is UTC+2 in winter, UTC+3 in summer.
+    # 01:30 UTC = 03:30 winter / 04:30 summer; 03:30 UTC = 05:30 winter / 06:30 summer.
+    - cron: '30 1 * * *'
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-schedule
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build schedule.json
+        run: python scripts/build_schedule.py --out out/schedule.json
+
+      - name: Publish to the data branch (single commit, force-push)
+        working-directory: out
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b data
+          git config user.name "schedule-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add schedule.json
+          git commit -q -m "schedule $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data

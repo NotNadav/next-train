@@ -1,0 +1,52 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="על הקו">
+  <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ee" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <title>על הקו</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="seg" role="tablist" aria-label="כיוון נסיעה">
+        <button role="tab" class="seg-btn" data-dir="toPetahTikva" aria-selected="false">לכיוון פתח תקווה</button>
+        <button role="tab" class="seg-btn" data-dir="toBatYam" aria-selected="false">לכיוון בת ים</button>
+      </div>
+      <button class="board" id="board" type="button" aria-label="החלפת תחנת עלייה">
+        <span class="board-text">מתחנת <b id="board-name">—</b></span>
+        <svg class="board-swap" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </header>
+
+    <section class="lr" aria-live="polite">
+      <div class="hero card">
+        <div class="line-tag"><span class="dot"></span>הקו האדום</div>
+        <div class="hero-body" id="c0"></div>
+      </div>
+      <div class="pair">
+        <div class="card small" id="c1"></div>
+        <div class="card small" id="c2"></div>
+      </div>
+    </section>
+
+
+    <footer class="foot">
+      <span id="fresh"></span>
+      <span id="net" class="net" hidden>אופליין</span>
+    </footer>
+  </main>
+</body>
+</html>
