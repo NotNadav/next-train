@@ -3,7 +3,7 @@ import {
 } from './logic.js';
 
 const SCHEDULE_URLS = [
-  'https://raw.githubusercontent.com/NotNadav/next-train/data/schedule.json',
+  'https://raw.githubusercontent.com/NotNadav/next-train/refs/heads/data/schedule.json',
   './schedule.json',
 ];
 const LS_SCHEDULE = 'nt.schedule';

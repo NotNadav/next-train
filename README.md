@@ -65,7 +65,7 @@ python -m unittest discover -s tests -v
 2. Push this folder to its `main` branch.
 3. Repo → Settings → Actions → General → Workflow permissions → **Read and write**.
 4. Actions → *Update schedule* → **Run workflow** once. It runs tests, builds, and force-pushes a single-commit `data` branch containing `schedule.json`.
-5. Check `https://raw.githubusercontent.com/NotNadav/next-train/data/schedule.json` loads.
+5. Check `https://raw.githubusercontent.com/NotNadav/next-train/refs/heads/data/schedule.json` loads.
 
 Cron runs at 01:30 and 03:30 UTC (03:30/05:30 Israel winter, 04:30/06:30 summer). Netlify builds only `main`, so data updates cost no deploy credits.
 
