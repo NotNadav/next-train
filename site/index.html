@@ -7,46 +7,52 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="על הקו">
-  <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f4f1ee" media="(prefers-color-scheme: light)">
-  <meta name="color-scheme" content="dark light">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#09090b">
+  <meta name="color-scheme" content="dark">
   <title>על הקו</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="preload" href="fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/heebo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <main class="app">
-    <header class="top">
-      <div class="seg" role="tablist" aria-label="כיוון נסיעה">
-        <button role="tab" class="seg-btn" data-dir="toPetahTikva" aria-selected="false">לכיוון פתח תקווה</button>
-        <button role="tab" class="seg-btn" data-dir="toBatYam" aria-selected="false">לכיוון בת ים</button>
-      </div>
-      <button class="board" id="board" type="button" aria-label="החלפת תחנת עלייה">
-        <span class="board-text">מתחנת <b id="board-name">—</b></span>
-        <svg class="board-swap" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
+    <header class="bar">
+      <div class="brand"><img class="brand-mark" src="icons/icon-192.png" alt="" width="26" height="26">על הקו</div>
+      <div class="status"><span id="net" class="net" hidden>אופליין</span><span id="fresh"></span></div>
     </header>
 
-    <section class="lr" aria-live="polite">
-      <div class="hero card">
-        <div class="line-tag"><span class="dot"></span>הקו האדום</div>
-        <div class="hero-body" id="c0"></div>
+    <div class="seg" id="seg" role="tablist" aria-label="כיוון נסיעה">
+      <span class="seg-thumb" aria-hidden="true"></span>
+      <button role="tab" class="seg-btn" data-dir="toPetahTikva" aria-selected="false">לפתח תקווה</button>
+      <button role="tab" class="seg-btn" data-dir="toBatYam" aria-selected="false">לבת ים</button>
+    </div>
+
+    <div class="route" id="route" aria-label="תחנת עלייה">
+      <button class="stop" data-st="arlozorov" type="button"><i aria-hidden="true"></i><span>ארלוזורוב</span></button>
+      <div class="track" aria-hidden="true">
+        <svg class="chev" viewBox="0 0 12 12"><path d="M8 2 4 6l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <div class="pair">
-        <div class="card small" id="c1"></div>
-        <div class="card small" id="c2"></div>
-      </div>
+      <button class="stop" data-st="benGurion" type="button"><i aria-hidden="true"></i><span>בן גוריון</span></button>
+    </div>
+
+    <section class="hero" id="hero" aria-live="polite">
+      <div class="hero-label"><span class="pulse" aria-hidden="true"></span><span id="hero-label">הרכבת הבאה</span></div>
+      <div class="hero-main" id="hero-main"></div>
+      <div class="hero-time" id="hero-time"></div>
     </section>
 
-
-    <footer class="foot">
-      <span id="fresh"></span>
-      <span id="net" class="net" hidden>אופליין</span>
-    </footer>
+    <section class="later">
+      <div class="later-title">אחריה</div>
+      <ol class="later-list">
+        <li class="row" id="r1"></li>
+        <li class="row" id="r2"></li>
+      </ol>
+    </section>
   </main>
 </body>
 </html>

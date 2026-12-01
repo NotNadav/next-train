@@ -5,71 +5,80 @@ from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site", "icons")
 S = 2048
-TOP = (246, 64, 50)
-BOTTOM = (176, 16, 10)
-WHITE = (255, 255, 255)
-GLASS = (122, 10, 8)
-LAMP = (255, 214, 102)
+BG = (247, 244, 238)
+INK = (17, 17, 19)
+RED = (232, 52, 44)
+GLASS = (170, 240, 245)
+GREY = (150, 150, 156)
+LAMP = (255, 200, 40)
 
 
-def gradient():
-    img = Image.new("RGB", (S, S))
-    px = img.load()
-    for y in range(S):
-        for x in range(S):
-            t = (x * 0.35 + y) / (S * 1.35)
-            px[x, y] = tuple(round(a + (b - a) * t) for a, b in zip(TOP, BOTTOM))
-    return img
-
-
-def draw_icon(bg):
-    img = bg.copy()
+def draw_icon(scale=1.0):
+    img = Image.new("RGB", (S, S), BG)
     d = ImageDraw.Draw(img)
-    u = S / 100
+    u = S / 100 * scale
+    off = S / 2 - 50 * u
 
-    wire_y = 17 * u
-    d.rounded_rectangle((8 * u, wire_y - 1.6 * u, 92 * u, wire_y + 1.6 * u), radius=1.6 * u, fill=WHITE)
+    def P(x, y):
+        return off + x * u, off + y * u
 
-    body_top, body_bot = 32 * u, 81 * u
-    bx0, bx1 = 23 * u, 77 * u
-    cx = 50 * u
-    stroke = int(3.4 * u)
-    d.line((cx - 9 * u, body_top, cx, wire_y + 1 * u), fill=WHITE, width=stroke)
-    d.line((cx + 9 * u, body_top, cx, wire_y + 1 * u), fill=WHITE, width=stroke)
-    d.line((cx - 7 * u, wire_y + 1 * u, cx + 7 * u, wire_y + 1 * u), fill=WHITE, width=stroke)
+    def box(x0, y0, x1, y1):
+        return (*P(x0, y0), *P(x1, y1))
 
-    d.rounded_rectangle((bx0, body_top, bx1, body_bot), radius=11 * u, fill=WHITE)
+    w = max(1, int(2.8 * u))
 
-    d.rounded_rectangle((bx0 + 5 * u, body_top + 6 * u, bx1 - 5 * u, body_top + 25 * u), radius=5 * u, fill=GLASS)
-    d.rounded_rectangle((cx - 8 * u, body_top + 2.2 * u, cx + 8 * u, body_top + 4.2 * u), radius=1 * u, fill=GLASS)
+    def line(x0, y0, x1, y1, width=w):
+        d.line((*P(x0, y0), *P(x1, y1)), fill=INK, width=width)
+        r = width / 2
+        for x, y in ((x0, y0), (x1, y1)):
+            cx, cy = P(x, y)
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=INK)
 
-    lr = 4.2 * u
-    for lx in (bx0 + 9.5 * u, bx1 - 9.5 * u):
-        ly = body_bot - 10 * u
-        d.ellipse((lx - lr, ly - lr, lx + lr, ly + lr), fill=LAMP)
+    line(8, 15, 92, 15)
+    line(10, 86, 90, 86)
 
-    rail_y = 89 * u
-    d.rounded_rectangle((14 * u, rail_y - 2 * u, 86 * u, rail_y + 2 * u), radius=2 * u, fill=WHITE)
-    leg = int(4 * u)
-    for sx in (-1, 1):
-        d.line((cx + sx * 15 * u, body_bot - 1 * u, cx + sx * 19 * u, rail_y), fill=WHITE, width=leg)
+    line(36, 17, 56, 36)
+    d.rounded_rectangle(box(25, 10.5, 47, 19.5), radius=2 * u, fill=RED, outline=INK, width=w)
+
+    for wx in (27, 73):
+        d.ellipse(box(wx - 6.5, 72, wx + 6.5, 85), fill=GREY, outline=INK, width=w)
+
+    for sx in (8.5, 85):
+        d.rounded_rectangle(box(sx, 63, sx + 6.5, 69), radius=1.5 * u, fill=INK)
+
+    d.rounded_rectangle(box(30, 32, 72, 42), radius=5 * u, fill=RED, outline=INK, width=w)
+    d.ellipse(box(52.5, 32.5, 59.5, 39.5), fill=GREY, outline=INK, width=w)
+
+    d.rounded_rectangle(box(12, 39, 88, 79), radius=7 * u, fill=RED, outline=INK, width=w)
+
+    for x0, x1 in ((16, 27), (37.5, 48.5), (51.5, 62.5), (73, 84)):
+        d.rectangle(box(x0, 45, x1, 62), fill=GLASS, outline=INK, width=w)
+    for x0, x1 in ((28.5, 35.5), (64.5, 71.5)):
+        d.rectangle(box(x0, 45, x1, 77), fill=GLASS, outline=INK, width=w)
+
+    for lx in (14.5, 85.5):
+        d.ellipse(box(lx - 1.8, 68, lx + 1.8, 71.6), fill=LAMP)
     return img
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    icon = draw_icon(gradient())
-    for size, name in ((192, "icon-192.png"), (512, "icon-512.png"), (512, "icon-maskable-512.png"), (180, "apple-touch-icon.png")):
-        icon.resize((size, size), Image.LANCZOS).save(os.path.join(OUT, name), optimize=True)
-    preview = Image.new("RGB", (180 * 3 + 60 * 2 + 80, 220), (30, 30, 34))
-    mask = Image.new("L", (180, 180), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, 179, 179), radius=40, fill=255)
-    big = icon.resize((180, 180), Image.LANCZOS)
-    preview.paste(big, (20, 20), mask)
-    small = icon.resize((60, 60), Image.LANCZOS)
-    m60 = Image.new("L", (60, 60), 0)
-    ImageDraw.Draw(m60).rounded_rectangle((0, 0, 59, 59), radius=14, fill=255)
-    preview.paste(small, (230, 80), m60)
+    icon = draw_icon(0.94)
+    mask_icon = draw_icon(0.74)
+    for size, name, img in (
+        (192, "icon-192.png", icon),
+        (512, "icon-512.png", icon),
+        (512, "icon-maskable-512.png", mask_icon),
+        (180, "apple-touch-icon.png", icon),
+    ):
+        img.resize((size, size), Image.LANCZOS).save(os.path.join(OUT, name), optimize=True)
+
+    os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
+    preview = Image.new("RGB", (420, 220), (28, 28, 32))
+    for size, x, y, rad in ((180, 20, 20, 40), (60, 230, 80, 14), (40, 320, 90, 9)):
+        m = Image.new("L", (size, size), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, size - 1, size - 1), radius=rad, fill=255)
+        preview.paste(icon.resize((size, size), Image.LANCZOS), (x, y), m)
     preview.save(os.path.join(ROOT, "out", "icon-preview.png"))
     print("icons written to", OUT)
 

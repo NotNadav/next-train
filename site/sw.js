@@ -1,4 +1,4 @@
-const SHELL = 'nt-shell-v4';
+const SHELL = 'nt-shell-v5';
 const DATA = 'nt-data-v1';
 const SHELL_FILES = [
   './',
